@@ -258,4 +258,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.delete(TABLE_BOOKINGS, COL_BOOKING_ID + " = ?", new String[]{String.valueOf(bookingId)});
         updateRoomStatus(roomName, "Vacant");
     }
+
+    // --- READ (Get Active Booking Details for a Booked Room) ---
+    public Booking getApprovedBookingForRoom(String roomName) {
+        List<Booking> list = queryBookings(
+                COL_B_ROOM_NAME + " = ? AND " + COL_B_STATUS + " = ?",
+                new String[]{roomName, "Approved"}
+        );
+        return list.isEmpty() ? null : list.get(0);
+    }
 }
