@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_blue">#1E40AF</color>
+    <color name="primary_dark">#1E3A8A</color>
+    <color name="bg_light">#F8FAFC</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="text_dark">#0F172A</color>
+    <color name="text_muted">#64748B</color>
+    <color name="vacant_bg">#DCFCE7</color>
+    <color name="vacant_text">#166534</color>
+    <color name="booked_bg">#FEE2E2</color>
+    <color name="booked_text">#991B1B</color>
+    <color name="danger_red">#DC2626</color>
+</resources>
