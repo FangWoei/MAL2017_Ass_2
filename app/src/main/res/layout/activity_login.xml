@@ -79,5 +79,15 @@
             android:text="Role-Based Access: Manager Account"
             android:textColor="@color/text_muted"
             android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnOpenRegister"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#E2E8F0"
+            android:text="Create New Account (Register)"
+            android:textAllCaps="false"
+            android:textColor="#1E293B" />
     </LinearLayout>
 </ScrollView>

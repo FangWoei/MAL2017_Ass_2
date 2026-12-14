@@ -63,6 +63,9 @@ public class EmployeeMainActivity extends AppCompatActivity {
         myBookingsList = findViewById(R.id.empMyBookingsList);
         bottomNav = findViewById(R.id.empBottomNav);
 
+        tvHeaderTitle.setOnClickListener(v ->
+                com.foo.mal2017_ass_2.utils.ProfileDialogHelper.showProfileDialog(this, sessionManager));
+
         findViewById(R.id.btnEmpLogout).setOnClickListener(v -> {
             sessionManager.logout();
             startActivity(new Intent(this, LoginActivity.class));

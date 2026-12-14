@@ -67,6 +67,9 @@ public class ManagerMainActivity extends AppCompatActivity {
         viewBooking = findViewById(R.id.viewBookingContainer);
         viewRequests = findViewById(R.id.viewRequestsContainer);
 
+        tvHeaderTitle.setOnClickListener(v ->
+                com.foo.mal2017_ass_2.utils.ProfileDialogHelper.showProfileDialog(this, sessionManager));
+
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             sessionManager.logout();
             startActivity(new Intent(this, LoginActivity.class));
