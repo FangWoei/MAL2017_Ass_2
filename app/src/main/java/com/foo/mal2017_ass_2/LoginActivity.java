@@ -32,7 +32,7 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_login);
-        userApiRepo = new UserApiRepository();
+        userApiRepo = new UserApiRepository(this);
 
         EditText etEmail = findViewById(R.id.etEmail);
         EditText etPassword = findViewById(R.id.etPassword);
@@ -53,11 +53,15 @@ public class LoginActivity extends AppCompatActivity {
             btnSignIn.setText("Signing in...");
 
             userApiRepo.authenticateUser(email, password,
-                    (userId, authEmail, fullName, contact, role, sourceNote) -> {
+                    (success, userId, authEmail, fullName, contact, role, message) -> {
                         btnSignIn.setEnabled(true);
                         btnSignIn.setText("Sign In");
+                        if (!success) {
+                            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+                            return;
+                        }
                         sessionManager.createLoginSession(userId, authEmail, fullName, contact, role);
-                        Toast.makeText(this, sourceNote + " (" + role + ")", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, message + " (" + role + ")", Toast.LENGTH_SHORT).show();
                         routeByRole(role);
                     });
         });

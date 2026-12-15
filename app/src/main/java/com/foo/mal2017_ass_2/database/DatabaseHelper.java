@@ -16,7 +16,8 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "roomly_local.db";
-    private static final int DATABASE_VERSION = 1;
+//    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 2;
     private static DatabaseHelper instance;
 
     // Rooms Table
@@ -75,6 +76,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
         db.execSQL(createRooms);
         db.execSQL(createBookings);
+
+        db.execSQL("CREATE TABLE IF NOT EXISTS users (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "full_name TEXT, " +
+                "email TEXT UNIQUE, " +
+                "contact TEXT, " +
+                "password TEXT, " +
+                "role TEXT)");
 
         seedInitialData(db);
     }
@@ -266,5 +275,49 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 new String[]{roomName, "Approved"}
         );
         return list.isEmpty() ? null : list.get(0);
+    }
+
+    // --- LOCAL USER MIRROR FOR OFFLINE REGISTER / LOGIN / UPDATE / DELETE ---
+    public long upsertLocalUser(String fullName, String email, String contact, String password, String role) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("full_name", fullName);
+        cv.put("email", email);
+        cv.put("contact", contact);
+        cv.put("password", password);
+        cv.put("role", role);
+        return db.insertWithOnConflict("users", null, cv, SQLiteDatabase.CONFLICT_REPLACE);
+    }
+
+    public String[] getLocalUserByEmail(String email) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT id, full_name, email, contact, password, role FROM users WHERE LOWER(email) = LOWER(?)",
+                new String[]{email});
+        String[] user = null;
+        if (c.moveToFirst()) {
+            user = new String[]{
+                    String.valueOf(c.getInt(0)),
+                    c.getString(1),
+                    c.getString(2),
+                    c.getString(3),
+                    c.getString(4),
+                    c.getString(5)
+            };
+        }
+        c.close();
+        return user;
+    }
+
+    public void updateLocalUser(String email, String fullName, String contact) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("full_name", fullName);
+        cv.put("contact", contact);
+        db.update("users", cv, "LOWER(email) = LOWER(?)", new String[]{email});
+    }
+
+    public void deleteLocalUser(String email) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete("users", "LOWER(email) = LOWER(?)", new String[]{email});
     }
 }

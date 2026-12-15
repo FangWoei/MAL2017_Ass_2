@@ -17,7 +17,7 @@ public final class ProfileDialogHelper {
     private ProfileDialogHelper() {}
 
     public static void showProfileDialog(Activity activity, SessionManager session) {
-        UserApiRepository apiRepo = new UserApiRepository();
+        UserApiRepository apiRepo = new UserApiRepository(activity);
 
         // Trigger background API READ (read_user)
         apiRepo.fetchUserProfile(session.getUserId(), (success, message) -> {
@@ -83,7 +83,7 @@ public final class ProfileDialogHelper {
                 .setMessage("This will delete your user record via the COMP2000 API and sign you out.")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Yes, Delete", (d, w) ->
-                        apiRepo.deleteUserAccount(session.getUserId(), (success, message) -> {
+                        apiRepo.deleteUserAccount(session.getUserId(), session.getUserEmail(), (success, message) -> {
                             Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
                             session.logout();
                             activity.startActivity(new Intent(activity, LoginActivity.class));
