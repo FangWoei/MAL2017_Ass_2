@@ -39,13 +39,23 @@ public class LoginActivity extends AppCompatActivity {
         Button btnSignIn = findViewById(R.id.btnSignIn);
         Button btnOpenRegister = findViewById(R.id.btnOpenRegister);
 
-        // API READ (GET read_all_users on worker thread + offline fallback)
         btnSignIn.setOnClickListener(v -> {
             String email = etEmail.getText().toString().trim();
             String password = etPassword.getText().toString().trim();
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please enter email and password", Toast.LENGTH_SHORT).show();
+            if (email.isEmpty()) {
+                etEmail.setError("Email is required");
+                etEmail.requestFocus();
+                return;
+            }
+            if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                etEmail.setError("Enter a valid email address (e.g. name@company.com)");
+                etEmail.requestFocus();
+                return;
+            }
+            if (password.isEmpty()) {
+                etPassword.setError("Password is required");
+                etPassword.requestFocus();
                 return;
             }
 
@@ -57,7 +67,7 @@ public class LoginActivity extends AppCompatActivity {
                         btnSignIn.setEnabled(true);
                         btnSignIn.setText("Sign In");
                         if (!success) {
-                            Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+                            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                             return;
                         }
                         sessionManager.createLoginSession(userId, authEmail, fullName, contact, role);
@@ -67,7 +77,6 @@ public class LoginActivity extends AppCompatActivity {
                     });
         });
 
-        // API CREATE (POST create_student + create_user on worker thread)
         if (btnOpenRegister != null) {
             btnOpenRegister.setOnClickListener(v -> showRegisterDialog());
         }
@@ -79,11 +88,11 @@ public class LoginActivity extends AppCompatActivity {
         layout.setPadding(48, 24, 48, 12);
 
         EditText etName = new EditText(this);
-        etName.setHint("Full Name (e.g. Daniel Lim)");
+        etName.setHint("Full Name (e.g. Sarah Manager)");
         layout.addView(etName);
 
         EditText etRegEmail = new EditText(this);
-        etRegEmail.setHint("Email (e.g. daniel@company.com)");
+        etRegEmail.setHint("Email (e.g. manager@company.com)");
         layout.addView(etRegEmail);
 
         EditText etContact = new EditText(this);

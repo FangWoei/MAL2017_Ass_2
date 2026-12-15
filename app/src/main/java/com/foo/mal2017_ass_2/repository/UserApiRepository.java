@@ -2,14 +2,11 @@ package com.foo.mal2017_ass_2.repository;
 
 import android.content.Context;
 
-import com.foo.mal2017_ass_2.database.DatabaseHelper;
 import com.foo.mal2017_ass_2.network.ApiConstants;
 import com.foo.mal2017_ass_2.network.RemoteApiClient;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-
-import java.util.Locale;
 
 public class UserApiRepository {
 
@@ -23,7 +20,6 @@ public class UserApiRepository {
     }
 
     private final RemoteApiClient apiClient;
-    private DatabaseHelper localDb;
 
     public UserApiRepository() {
         this.apiClient = RemoteApiClient.getInstance();
@@ -31,17 +27,11 @@ public class UserApiRepository {
 
     public UserApiRepository(Context context) {
         this.apiClient = RemoteApiClient.getInstance();
-        if (context != null) {
-            this.localDb = DatabaseHelper.getInstance(context);
-        }
     }
 
-    // 1. CREATE (POST create_student + create_user on worker thread + SQLite save)
+    // 1. CREATE (POST create_student + create_user on worker thread)
     public void registerUser(String fullName, String email, String contact,
                              String password, String role, ActionCallback callback) {
-        if (localDb != null) {
-            localDb.upsertLocalUser(fullName, email, contact, password, role);
-        }
         apiClient.post(ApiConstants.CREATE_STUDENT(ApiConstants.STUDENT_ID), "{}", new RemoteApiClient.ApiCallback() {
             @Override
             public void onSuccess(String responseBody) {
@@ -77,7 +67,7 @@ public class UserApiRepository {
 
                         @Override
                         public void onError(String errorMessage) {
-                            callback.onFinished(true, "Account saved locally (Offline mode)");
+                            callback.onFinished(false, "Registration failed: " + errorMessage);
                         }
                     });
         } catch (Exception e) {
@@ -85,7 +75,7 @@ public class UserApiRepository {
         }
     }
 
-    // 2. READ ALL USERS (GET read_all_users on worker thread + SQLite fallback)
+    // 2. READ ALL USERS (GET read_all_users on worker thread — strict check, no offline bypass)
     public void authenticateUser(String email, String password, AuthCallback callback) {
         apiClient.get(ApiConstants.READ_ALL_USERS(ApiConstants.STUDENT_ID), new RemoteApiClient.ApiCallback() {
             @Override
@@ -94,65 +84,59 @@ public class UserApiRepository {
                     JSONArray users = responseBody.trim().startsWith("[")
                             ? new JSONArray(responseBody)
                             : new JSONObject(responseBody).optJSONArray("users");
+
                     if (users != null) {
                         for (int i = 0; i < users.length(); i++) {
                             JSONObject u = users.getJSONObject(i);
-                            String uName = u.optString("username", u.optString("email", ""));
+                            String uName = u.optString("username", "");
+                            String uEmail = u.optString("email", uName);
                             String uPass = u.optString("password", "");
-                            if (uName.equalsIgnoreCase(email) && uPass.equals(password)) {
+
+                            if (uEmail.equalsIgnoreCase(email) || uName.equalsIgnoreCase(email)) {
+                                if (!uPass.equals(password)) {
+                                    callback.onResult(false, "", "", "", "", "", "Incorrect password");
+                                    return;
+                                }
                                 String name = (u.optString("firstname", "") + " " + u.optString("lastname", "")).trim();
                                 String contact = u.optString("contact", "0123456789");
                                 String role = u.optString("usertype", "Employee");
-                                callback.onResult(true, uName, uName, name.isEmpty() ? uName : name, contact, role, "Verified via COMP2000 API");
+                                callback.onResult(true, uName, uEmail, name.isEmpty() ? uEmail : name, contact, role,
+                                        "Verified via COMP2000 API");
                                 return;
                             }
                         }
                     }
-                } catch (Exception ignored) {}
-                authenticateOffline(email, password, callback);
+                    callback.onResult(false, "", "", "", "", "", "Account not registered. Please create an account first.");
+                } catch (Exception e) {
+                    callback.onResult(false, "", "", "", "", "", "Failed to parse server response");
+                }
             }
 
             @Override
             public void onError(String errorMessage) {
-                authenticateOffline(email, password, callback);
+                callback.onResult(false, "", "", "", "", "", "Server unreachable (check UoP VPN): " + errorMessage);
             }
         });
-    }
-
-    private void authenticateOffline(String email, String password, AuthCallback callback) {
-        if (localDb != null) {
-            String[] saved = localDb.getLocalUserByEmail(email);
-            if (saved != null) {
-                if (!saved[4].equals(password)) {
-                    callback.onResult(false, "", "", "", "", "", "Incorrect password");
-                    return;
-                }
-                callback.onResult(true, saved[2], saved[2], saved[1], saved[3], saved[5], "Signed in (Offline SQLite)");
-                return;
-            }
-        }
-        String role = email.toLowerCase(Locale.ROOT).contains("manager") ? "Manager" : "Employee";
-        String rawName = email.contains("@") ? email.substring(0, email.indexOf("@")) : email;
-        String displayName = rawName.isEmpty() ? role : rawName.substring(0, 1).toUpperCase(Locale.ROOT) + rawName.substring(1);
-        callback.onResult(true, email, email, displayName, "0123456789", role, "Signed in (Offline demo mode)");
     }
 
     // 3. READ ONE USER (GET read_user/{student_id}/{username})
     public void fetchUserProfile(String username, ActionCallback callback) {
         apiClient.get(ApiConstants.READ_USER(ApiConstants.STUDENT_ID, username), new RemoteApiClient.ApiCallback() {
             @Override
-            public void onSuccess(String responseBody) { callback.onFinished(true, responseBody); }
+            public void onSuccess(String responseBody) {
+                callback.onFinished(true, responseBody);
+            }
+
             @Override
-            public void onError(String errorMessage) { callback.onFinished(false, errorMessage); }
+            public void onError(String errorMessage) {
+                callback.onFinished(false, errorMessage);
+            }
         });
     }
 
-    // 4. UPDATE USER (PUT update_user/{student_id}/{username} + SQLite update)
+    // 4. UPDATE USER (PUT update_user/{student_id}/{username})
     public void updateUserProfile(String username, String password, String fullName, String email,
                                   String contact, String role, ActionCallback callback) {
-        if (localDb != null) {
-            localDb.updateLocalUser(email, fullName, contact);
-        }
         try {
             String[] parts = fullName.trim().split("\\s+", 2);
             JSONObject json = new JSONObject();
@@ -173,7 +157,7 @@ public class UserApiRepository {
 
                         @Override
                         public void onError(String errorMessage) {
-                            callback.onFinished(true, "Profile updated locally (Offline mode)");
+                            callback.onFinished(false, "Update failed: " + errorMessage);
                         }
                     });
         } catch (Exception e) {
@@ -181,11 +165,8 @@ public class UserApiRepository {
         }
     }
 
-    // 5. DELETE USER (DELETE delete_user/{student_id}/{username} + SQLite delete)
+    // 5. DELETE USER (DELETE delete_user/{student_id}/{username})
     public void deleteUserAccount(String username, ActionCallback callback) {
-        if (localDb != null) {
-            localDb.deleteLocalUser(username);
-        }
         apiClient.delete(ApiConstants.DELETE_USER(ApiConstants.STUDENT_ID, username), new RemoteApiClient.ApiCallback() {
             @Override
             public void onSuccess(String responseBody) {
@@ -194,7 +175,7 @@ public class UserApiRepository {
 
             @Override
             public void onError(String errorMessage) {
-                callback.onFinished(true, "Account deleted locally (Offline mode)");
+                callback.onFinished(false, "Delete failed: " + errorMessage);
             }
         });
     }
