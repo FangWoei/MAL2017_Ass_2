@@ -11,6 +11,7 @@ public class SessionManager {
     private static final String KEY_NAME = "userName";
     private static final String KEY_CONTACT = "userContact";
     private static final String KEY_ROLE = "userRole";
+    private static final String KEY_PASSWORD = "userPassword";
 
     private final SharedPreferences prefs;
     private final SharedPreferences.Editor editor;
@@ -34,12 +35,18 @@ public class SessionManager {
         createLoginSession("1", email, name, "0123456789", role);
     }
 
+    public void setUserPassword(String password) {
+        editor.putString(KEY_PASSWORD, password);
+        editor.apply();
+    }
+
     public boolean isLoggedIn() { return prefs.getBoolean(KEY_IS_LOGGED_IN, false); }
     public String getUserId() { return prefs.getString(KEY_USER_ID, "1"); }
     public String getUserEmail() { return prefs.getString(KEY_EMAIL, ""); }
     public String getUserName() { return prefs.getString(KEY_NAME, ""); }
     public String getUserContact() { return prefs.getString(KEY_CONTACT, ""); }
     public String getUserRole() { return prefs.getString(KEY_ROLE, "Employee"); }
+    public String getUserPassword() { return prefs.getString(KEY_PASSWORD, "123456"); }
 
     public void logout() {
         editor.clear();

@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="32dp"
-            android:text="Manager Space Portal"
+            android:text="Shared Office Space Portal"
             android:textColor="@color/text_muted"
             android:textSize="14sp" />
 
@@ -44,10 +44,10 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:background="@android:drawable/edit_text"
-            android:hint="Manager Email"
+            android:hint="Email"
             android:inputType="textEmailAddress"
             android:paddingHorizontal="14dp"
-            android:text="manager@company.com" />
+            />
 
         <EditText
             android:id="@+id/etPassword"
@@ -58,7 +58,7 @@
             android:hint="Password"
             android:inputType="textPassword"
             android:paddingHorizontal="14dp"
-            android:text="••••••••" />
+            />
 
         <Button
             android:id="@+id/btnSignIn"
@@ -76,7 +76,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="Role-Based Access: Manager Account"
+            android:text="Role-Based Access: Manager and Employee"
             android:textColor="@color/text_muted"
             android:textSize="12sp" />
 

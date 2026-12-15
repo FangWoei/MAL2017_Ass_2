@@ -19,10 +19,8 @@ public final class ProfileDialogHelper {
     public static void showProfileDialog(Activity activity, SessionManager session) {
         UserApiRepository apiRepo = new UserApiRepository(activity);
 
-        // Trigger background API READ (read_user)
-        apiRepo.fetchUserProfile(session.getUserId(), (success, message) -> {
-            // Keeps local session values if offline
-        });
+        // Trigger background API READ (read_user/{student_id}/{username})
+        apiRepo.fetchUserProfile(session.getUserEmail(), (success, message) -> {});
 
         LinearLayout layout = new LinearLayout(activity);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -47,7 +45,7 @@ public final class ProfileDialogHelper {
                 .setTitle("My Account Profile")
                 .setView(layout)
                 .setNeutralButton("Close", null)
-                // API UPDATE (PUT update_user on worker thread)
+                // API UPDATE (PUT update_user/{student_id}/{username})
                 .setPositiveButton("Update Profile", (d, w) -> {
                     String newName = etName.getText().toString().trim();
                     String newContact = etContact.getText().toString().trim();
@@ -56,14 +54,15 @@ public final class ProfileDialogHelper {
                         return;
                     }
                     apiRepo.updateUserProfile(
-                            session.getUserId(),
+                            session.getUserEmail(),
+                            session.getUserPassword(),
                             newName,
                             session.getUserEmail(),
                             newContact,
                             session.getUserRole(),
                             (success, message) -> {
                                 session.createLoginSession(
-                                        session.getUserId(),
+                                        session.getUserEmail(),
                                         session.getUserEmail(),
                                         newName,
                                         newContact,
@@ -72,7 +71,7 @@ public final class ProfileDialogHelper {
                                 Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
                             });
                 })
-                // API DELETE (DELETE delete_user on worker thread)
+                // API DELETE (DELETE delete_user/{student_id}/{username})
                 .setNegativeButton("Delete Account", (d, w) -> confirmDeleteAccount(activity, session, apiRepo))
                 .show();
     }
@@ -83,7 +82,7 @@ public final class ProfileDialogHelper {
                 .setMessage("This will delete your user record via the COMP2000 API and sign you out.")
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Yes, Delete", (d, w) ->
-                        apiRepo.deleteUserAccount(session.getUserId(), session.getUserEmail(), (success, message) -> {
+                        apiRepo.deleteUserAccount(session.getUserEmail(), (success, message) -> {
                             Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
                             session.logout();
                             activity.startActivity(new Intent(activity, LoginActivity.class));

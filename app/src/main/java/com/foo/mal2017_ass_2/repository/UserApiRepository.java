@@ -85,7 +85,7 @@ public class UserApiRepository {
         }
     }
 
-    // 2. READ (GET read_all_users on worker thread + SQLite fallback)
+    // 2. READ ALL USERS (GET read_all_users on worker thread + SQLite fallback)
     public void authenticateUser(String email, String password, AuthCallback callback) {
         apiClient.get(ApiConstants.READ_ALL_USERS(ApiConstants.STUDENT_ID), new RemoteApiClient.ApiCallback() {
             @Override
@@ -97,14 +97,13 @@ public class UserApiRepository {
                     if (users != null) {
                         for (int i = 0; i < users.length(); i++) {
                             JSONObject u = users.getJSONObject(i);
-                            String uEmail = u.optString("email", u.optString("username", ""));
+                            String uName = u.optString("username", u.optString("email", ""));
                             String uPass = u.optString("password", "");
-                            if (uEmail.equalsIgnoreCase(email) && uPass.equals(password)) {
-                                String id = u.optString("id", u.optString("user_id", String.valueOf(i + 1)));
+                            if (uName.equalsIgnoreCase(email) && uPass.equals(password)) {
                                 String name = (u.optString("firstname", "") + " " + u.optString("lastname", "")).trim();
                                 String contact = u.optString("contact", "0123456789");
                                 String role = u.optString("usertype", "Employee");
-                                callback.onResult(true, id, uEmail, name.isEmpty() ? uEmail : name, contact, role, "Verified via COMP2000 API");
+                                callback.onResult(true, uName, uName, name.isEmpty() ? uName : name, contact, role, "Verified via COMP2000 API");
                                 return;
                             }
                         }
@@ -128,20 +127,19 @@ public class UserApiRepository {
                     callback.onResult(false, "", "", "", "", "", "Incorrect password");
                     return;
                 }
-                callback.onResult(true, saved[0], saved[2], saved[1], saved[3], saved[5], "Signed in (Offline SQLite)");
+                callback.onResult(true, saved[2], saved[2], saved[1], saved[3], saved[5], "Signed in (Offline SQLite)");
                 return;
             }
         }
-        // Quick demo login for default test accounts
         String role = email.toLowerCase(Locale.ROOT).contains("manager") ? "Manager" : "Employee";
         String rawName = email.contains("@") ? email.substring(0, email.indexOf("@")) : email;
         String displayName = rawName.isEmpty() ? role : rawName.substring(0, 1).toUpperCase(Locale.ROOT) + rawName.substring(1);
-        callback.onResult(true, "1", email, displayName, "0123456789", role, "Signed in (Offline demo mode)");
+        callback.onResult(true, email, email, displayName, "0123456789", role, "Signed in (Offline demo mode)");
     }
 
-    // 3. READ ONE USER (GET read_user)
-    public void fetchUserProfile(String userId, ActionCallback callback) {
-        apiClient.get(ApiConstants.READ_USER(ApiConstants.STUDENT_ID, userId), new RemoteApiClient.ApiCallback() {
+    // 3. READ ONE USER (GET read_user/{student_id}/{username})
+    public void fetchUserProfile(String username, ActionCallback callback) {
+        apiClient.get(ApiConstants.READ_USER(ApiConstants.STUDENT_ID, username), new RemoteApiClient.ApiCallback() {
             @Override
             public void onSuccess(String responseBody) { callback.onFinished(true, responseBody); }
             @Override
@@ -149,8 +147,8 @@ public class UserApiRepository {
         });
     }
 
-    // 4. UPDATE USER (PUT update_user + SQLite update)
-    public void updateUserProfile(String userId, String fullName, String email,
+    // 4. UPDATE USER (PUT update_user/{student_id}/{username} + SQLite update)
+    public void updateUserProfile(String username, String password, String fullName, String email,
                                   String contact, String role, ActionCallback callback) {
         if (localDb != null) {
             localDb.updateLocalUser(email, fullName, contact);
@@ -158,14 +156,15 @@ public class UserApiRepository {
         try {
             String[] parts = fullName.trim().split("\\s+", 2);
             JSONObject json = new JSONObject();
-            json.put("username", email);
+            json.put("username", username);
+            json.put("password", password);
             json.put("firstname", parts[0]);
             json.put("lastname", parts.length > 1 ? parts[1] : "User");
             json.put("email", email);
             json.put("contact", contact);
             json.put("usertype", role);
 
-            apiClient.put(ApiConstants.UPDATE_USER(ApiConstants.STUDENT_ID, userId), json.toString(),
+            apiClient.put(ApiConstants.UPDATE_USER(ApiConstants.STUDENT_ID, username), json.toString(),
                     new RemoteApiClient.ApiCallback() {
                         @Override
                         public void onSuccess(String responseBody) {
@@ -182,12 +181,12 @@ public class UserApiRepository {
         }
     }
 
-    // 5. DELETE USER (DELETE delete_user + SQLite delete)
-    public void deleteUserAccount(String userId, String email, ActionCallback callback) {
+    // 5. DELETE USER (DELETE delete_user/{student_id}/{username} + SQLite delete)
+    public void deleteUserAccount(String username, ActionCallback callback) {
         if (localDb != null) {
-            localDb.deleteLocalUser(email);
+            localDb.deleteLocalUser(username);
         }
-        apiClient.delete(ApiConstants.DELETE_USER(ApiConstants.STUDENT_ID, userId), new RemoteApiClient.ApiCallback() {
+        apiClient.delete(ApiConstants.DELETE_USER(ApiConstants.STUDENT_ID, username), new RemoteApiClient.ApiCallback() {
             @Override
             public void onSuccess(String responseBody) {
                 callback.onFinished(true, "Account deleted from COMP2000 API");

@@ -61,6 +61,7 @@ public class LoginActivity extends AppCompatActivity {
                             return;
                         }
                         sessionManager.createLoginSession(userId, authEmail, fullName, contact, role);
+                        sessionManager.setUserPassword(password);
                         Toast.makeText(this, message + " (" + role + ")", Toast.LENGTH_SHORT).show();
                         routeByRole(role);
                     });
