@@ -25,50 +25,62 @@ public final class ProfileDialogHelper {
         apiRepo.fetchUserProfile(session.getUserEmail(), (success, message) -> {});
 
         View view = LayoutInflater.from(activity).inflate(R.layout.dialog_profile, null, false);
-        ((TextView) view.findViewById(R.id.tvProfileRole)).setText(session.getUserRole());
-        ((TextView) view.findViewById(R.id.tvProfileEmail)).setText(session.getUserEmail());
+        TextView tvRole = view.findViewById(R.id.tvProfileRole);
+        TextView tvEmail = view.findViewById(R.id.tvProfileEmail);
         EditText etName = view.findViewById(R.id.etProfileName);
         EditText etContact = view.findViewById(R.id.etProfileContact);
-        etName.setText(session.getUserName());
-        etContact.setText(session.getUserContact());
+
+        if (tvRole != null) tvRole.setText(session.getUserRole());
+        if (tvEmail != null) tvEmail.setText(session.getUserEmail());
+        if (etName != null) etName.setText(session.getUserName());
+        if (etContact != null) etContact.setText(session.getUserContact());
 
         AlertDialog dialog = RoomlyDialogs.showSheet(activity, view);
 
-        view.findViewById(R.id.btnProfileClose).setOnClickListener(v -> dialog.dismiss());
+        View btnClose = view.findViewById(R.id.btnProfileClose);
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> dialog.dismiss());
+        }
 
         // API UPDATE (PUT update_user/{student_id}/{username})
-        view.findViewById(R.id.btnProfileUpdate).setOnClickListener(v -> {
-            String newName = etName.getText().toString().trim();
-            String newContact = etContact.getText().toString().trim();
-            if (newName.isEmpty()) {
-                Toast.makeText(activity, "Name cannot be empty", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            apiRepo.updateUserProfile(
-                    session.getUserEmail(),
-                    session.getUserPassword(),
-                    newName,
-                    session.getUserEmail(),
-                    newContact,
-                    session.getUserRole(),
-                    (success, message) -> {
-                        session.createLoginSession(
-                                session.getUserEmail(),
-                                session.getUserEmail(),
-                                newName,
-                                newContact,
-                                session.getUserRole()
-                        );
-                        Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
-                    });
-            dialog.dismiss();
-        });
+        View btnUpdate = view.findViewById(R.id.btnProfileUpdate);
+        if (btnUpdate != null) {
+            btnUpdate.setOnClickListener(v -> {
+                String newName = etName != null ? etName.getText().toString().trim() : session.getUserName();
+                String newContact = etContact != null ? etContact.getText().toString().trim() : session.getUserContact();
+                if (newName.isEmpty()) {
+                    Toast.makeText(activity, "Name cannot be empty", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                apiRepo.updateUserProfile(
+                        session.getUserEmail(),
+                        session.getUserPassword(),
+                        newName,
+                        session.getUserEmail(),
+                        newContact,
+                        session.getUserRole(),
+                        (success, message) -> {
+                            session.createLoginSession(
+                                    session.getUserEmail(),
+                                    session.getUserEmail(),
+                                    newName,
+                                    newContact,
+                                    session.getUserRole()
+                            );
+                            Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
+                        });
+                dialog.dismiss();
+            });
+        }
 
         // API DELETE (DELETE delete_user/{student_id}/{username})
-        view.findViewById(R.id.btnProfileDelete).setOnClickListener(v -> {
-            dialog.dismiss();
-            confirmDeleteAccount(activity, session, apiRepo);
-        });
+        View btnDelete = view.findViewById(R.id.btnProfileDelete);
+        if (btnDelete != null) {
+            btnDelete.setOnClickListener(v -> {
+                dialog.dismiss();
+                confirmDeleteAccount(activity, session, apiRepo);
+            });
+        }
     }
 
     private static void confirmDeleteAccount(Activity activity, SessionManager session, UserApiRepository apiRepo) {

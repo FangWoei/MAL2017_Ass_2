@@ -3,8 +3,10 @@ package com.foo.mal2017_ass_2;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.TouchDelegate;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -24,6 +26,7 @@ import androidx.core.content.ContextCompat;
 import com.foo.mal2017_ass_2.database.DatabaseHelper;
 import com.foo.mal2017_ass_2.model.Booking;
 import com.foo.mal2017_ass_2.model.Room;
+import com.foo.mal2017_ass_2.utils.ProfileDialogHelper;
 import com.foo.mal2017_ass_2.utils.RoomlyDialogs;
 import com.foo.mal2017_ass_2.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -69,10 +72,16 @@ public class ManagerMainActivity extends AppCompatActivity {
         viewRequests = findViewById(R.id.viewRequestsContainer);
 
         Button btnProfile = findViewById(R.id.btnProfile);
-        String profileName = sessionManager.getUserName();
-        btnProfile.setText(profileName.isEmpty() ? "P" : profileName.substring(0, 1).toUpperCase());
-        btnProfile.setOnClickListener(v ->
-                com.foo.mal2017_ass_2.utils.ProfileDialogHelper.showProfileDialog(this, sessionManager));
+        if (btnProfile != null) {
+            String profileName = sessionManager.getUserName();
+            btnProfile.setText(profileName.isEmpty() ? "P" : profileName.substring(0, 1).toUpperCase(Locale.getDefault()));
+            btnProfile.setClickable(true);
+            btnProfile.setEnabled(true);
+            btnProfile.setOnClickListener(v -> ProfileDialogHelper.showProfileDialog(this, sessionManager));
+            expandTouchTarget(btnProfile);
+        }
+
+        tvHeaderTitle.setOnClickListener(v -> ProfileDialogHelper.showProfileDialog(this, sessionManager));
 
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
             sessionManager.logout();
@@ -101,6 +110,21 @@ public class ManagerMainActivity extends AppCompatActivity {
                 loadRequestsFromDb();
             }
             return true;
+        });
+    }
+
+    private void expandTouchTarget(View target) {
+        View parent = (View) target.getParent();
+        if (parent == null) return;
+        parent.post(() -> {
+            Rect rect = new Rect();
+            target.getHitRect(rect);
+            int pad = (int) (12 * getResources().getDisplayMetrics().density);
+            rect.top -= pad;
+            rect.bottom += pad;
+            rect.left -= pad;
+            rect.right += pad;
+            parent.setTouchDelegate(new TouchDelegate(rect, target));
         });
     }
 
@@ -157,7 +181,7 @@ public class ManagerMainActivity extends AppCompatActivity {
 
             shown++;
             ((TextView) card.findViewById(R.id.tvRoomInitial)).setText(
-                    room.getType().isEmpty() ? "R" : room.getType().substring(0, 1).toUpperCase());
+                    room.getType().isEmpty() ? "R" : room.getType().substring(0, 1).toUpperCase(Locale.getDefault()));
             ((TextView) card.findViewById(R.id.tvRoomName)).setText(room.getName());
             ((TextView) card.findViewById(R.id.tvRoomMeta)).setText(
                     room.getType() + " Room • Capacity: " + room.getCapacity());
