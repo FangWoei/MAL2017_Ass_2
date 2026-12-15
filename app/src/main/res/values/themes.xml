@@ -1,9 +1,208 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MAL2017_Ass_2" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!-- Light theme only: the Figma design has no dark mode -->
+    <style name="Base.Theme.MAL2017_Ass_2" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_dark_btn</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_body</item>
+        <item name="android:windowBackground">@color/surface</item>
+        <item name="android:statusBarColor">@color/surface</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:textColor">@color/text_body</item>
     </style>
 
     <style name="Theme.MAL2017_Ass_2" parent="Base.Theme.MAL2017_Ass_2" />
+
+    <!-- ===================== TEXT ===================== -->
+
+    <!-- Screen title: "Welcome back", "All Rooms", "Book a Room" ... -->
+    <style name="Roomly.Title" parent="">
+        <item name="android:textColor">@color/text_strong</item>
+        <item name="android:textSize">25sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Small upper-case field / section label: "EMAIL ADDRESS", "DATE", "7 ROOMS" -->
+    <style name="Roomly.Label" parent="">
+        <item name="android:textColor">@color/text_label</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.03</item>
+    </style>
+
+    <!-- Status pill: Vacant / Booked / Available / Confirmed / Pending -->
+    <style name="Roomly.Pill" parent="">
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:textColor">@color/text_pill</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Text input -->
+    <style name="Roomly.Field" parent="">
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:minHeight">51dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="android:textColor">@color/text_body</item>
+        <item name="android:textColorHint">#5B616A</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- ===================== BUTTONS ===================== -->
+
+    <!-- Dark full-width button: Sign In, Confirm Booking, Apply Filters, Approve, Yes ... -->
+    <style name="Widget.Roomly.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/primary_dark_btn</item>
+        <item name="android:textColor">@color/surface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Light grey button with border: Reject, Cancel Booking, No -->
+    <style name="Widget.Roomly.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/surface_muted</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_body</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Date / time picker button that looks like a dropdown field -->
+    <style name="Widget.Roomly.Button.Field" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_body</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">51dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">18dp</item>
+        <item name="android:paddingEnd">18dp</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="icon">@drawable/ic_chevron_down</item>
+        <item name="iconGravity">end</item>
+        <item name="iconSize">12dp</item>
+        <item name="iconTint">@null</item>
+    </style>
+
+    <!-- Filter chip: All / Meeting / Seminar (Java switches tint + text colour for the active one) -->
+    <style name="Widget.Roomly.Button.Chip" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/surface_soft</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/text_chip_inactive</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">37dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="cornerRadius">24dp</item>
+    </style>
+
+    <!-- Plain bold text action: "Book", "Details", "Create new account" -->
+    <style name="Widget.Roomly.Button.Link" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">#4C535C</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- White outlined pill: "Request" -->
+    <style name="Widget.Roomly.Button.PillOutline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="strokeColor">@color/border</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">#444B54</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">34dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="cornerRadius">17dp</item>
+    </style>
+
+    <!-- Logout: white, 1dp #404040 border, 6dp radius, 76 x 34 -->
+    <style name="Widget.Roomly.Button.Logout" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="strokeColor">@color/logout_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:textColor">@color/logout_text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minWidth">76dp</item>
+        <item name="android:minHeight">34dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="cornerRadius">6dp</item>
+    </style>
+
+    <!-- ===================== BOTTOM NAV ===================== -->
+
+    <style name="TextAppearance.Roomly.Nav" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Widget.Roomly.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@android:color/transparent</item>
+    </style>
+
+    <style name="Widget.Roomly.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">@color/surface</item>
+        <item name="elevation">0dp</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemIconTint">@color/nav_item_icon</item>
+        <item name="itemTextColor">@color/nav_item_text</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.Roomly.Nav</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.Roomly.Nav</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Roomly.ActiveIndicator</item>
+    </style>
+
+    <!-- Round profile button in the top bar -->
+    <style name="Widget.Roomly.Button.Profile" parent="Widget.Roomly.Button.Logout">
+        <item name="android:minWidth">34dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">17dp</item>
+    </style>
 </resources>

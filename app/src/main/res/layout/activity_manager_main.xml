@@ -1,48 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 02 All Rooms / 03 Book a Room / 05 Employee Requests (manager) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
+    android:background="@color/surface"
     android:orientation="vertical">
 
-    <!-- Top App Bar with Logout (Ex 4 Redesign) -->
+    <!-- Title row with Logout -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:background="@color/primary_blue"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingHorizontal="16dp">
+        android:paddingHorizontal="26dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="16dp">
 
         <TextView
             android:id="@+id/tvHeaderTitle"
+            style="@style/Roomly.Title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:text="All Rooms (7 Spaces)"
-            android:textColor="@android:color/white"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:autoSizeMaxTextSize="25sp"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
+            android:text="All Rooms" />
+
+        <Button
+            android:id="@+id/btnProfile"
+            style="@style/Widget.Roomly.Button.Profile"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Profile"
+            android:text="P" />
 
         <Button
             android:id="@+id/btnLogout"
-            android:layout_width="wrap_content"
-            android:layout_height="36dp"
-            android:backgroundTint="@color/primary_dark"
-            android:text="Logout"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="12sp" />
+            style="@style/Widget.Roomly.Button.Logout"
+            android:layout_width="76dp"
+            android:layout_height="34dp"
+            android:text="Logout" />
     </LinearLayout>
 
-    <!-- 1. ALL ROOMS SECTION -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
+
+    <!-- 1. ALL ROOMS -->
     <ScrollView
         android:id="@+id/viewRoomsContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="12dp">
+        android:clipToPadding="false"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -52,45 +71,48 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
 
                 <Button
                     android:id="@+id/btnFilterAll"
+                    style="@style/Widget.Roomly.Button.Chip"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginEnd="4dp"
+                    android:layout_height="37dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/primary_blue"
-                    android:text="All (7)"
-                    android:textAllCaps="false"
-                    android:textColor="@android:color/white"
-                    android:textSize="12sp" />
+                    android:backgroundTint="@color/primary_dark_btn"
+                    android:text="All"
+                    android:textColor="@color/surface" />
 
                 <Button
                     android:id="@+id/btnFilterMeeting"
+                    style="@style/Widget.Roomly.Button.Chip"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginHorizontal="4dp"
+                    android:layout_height="37dp"
+                    android:layout_marginHorizontal="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/text_muted"
-                    android:text="Meeting (5)"
-                    android:textAllCaps="false"
-                    android:textColor="@android:color/white"
-                    android:textSize="12sp" />
+                    android:text="Meeting" />
 
                 <Button
                     android:id="@+id/btnFilterSeminar"
+                    style="@style/Widget.Roomly.Button.Chip"
                     android:layout_width="0dp"
-                    android:layout_height="38dp"
-                    android:layout_marginStart="4dp"
+                    android:layout_height="37dp"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/text_muted"
-                    android:text="Seminar (2)"
-                    android:textAllCaps="false"
-                    android:textColor="@android:color/white"
-                    android:textSize="12sp" />
+                    android:text="Seminar" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvRoomsCount"
+                style="@style/Roomly.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="12dp"
+                android:text="7 rooms" />
 
             <GridLayout
                 android:id="@+id/gridRooms"
@@ -100,13 +122,15 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- 2. NEW BOOKING SECTION -->
+    <!-- 2. NEW BOOKING -->
     <ScrollView
         android:id="@+id/viewBookingContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="16dp"
+        android:paddingHorizontal="26dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
         android:visibility="gone">
 
         <LinearLayout
@@ -115,147 +139,226 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/Roomly.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Select Space"
-                android:textColor="@color/text_dark"
-                android:textStyle="bold" />
+                android:text="Select room" />
 
             <Spinner
                 android:id="@+id/spinnerRoom"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="6dp"
-                android:background="@android:drawable/btn_dropdown" />
+                android:layout_height="51dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_spinner"
+                android:paddingStart="10dp"
+                android:paddingEnd="36dp"
+                android:popupBackground="@drawable/bg_field" />
 
             <TextView
+                style="@style/Roomly.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Date &amp; Time Slot"
-                android:textColor="@color/text_dark"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:text="Date" />
 
             <Button
                 android:id="@+id/btnPickDate"
+                style="@style/Widget.Roomly.Button.Field"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:layout_marginTop="6dp"
-                android:backgroundTint="@color/card_white"
-                android:text="Date: 03 Dec 2026"
-                android:textAllCaps="false"
-                android:textColor="@color/text_dark" />
+                android:layout_height="51dp"
+                android:layout_marginTop="8dp"
+                android:text="2026-12-15" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btnStartTime"
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/card_white"
-                    android:text="Start: 10:00"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_dark" />
+                    android:orientation="vertical">
 
-                <Button
-                    android:id="@+id/btnEndTime"
+                    <TextView
+                        style="@style/Roomly.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Start time" />
+
+                    <Button
+                        android:id="@+id/btnStartTime"
+                        style="@style/Widget.Roomly.Button.Field"
+                        android:layout_width="match_parent"
+                        android:layout_height="51dp"
+                        android:layout_marginTop="8dp"
+                        android:text="10:00" />
+                </LinearLayout>
+
+                <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="46dp"
-                    android:layout_marginStart="6dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:backgroundTint="@color/card_white"
-                    android:text="End: 11:00"
-                    android:textAllCaps="false"
-                    android:textColor="@color/text_dark" />
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/Roomly.Label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="End time" />
+
+                    <Button
+                        android:id="@+id/btnEndTime"
+                        style="@style/Widget.Roomly.Button.Field"
+                        android:layout_width="match_parent"
+                        android:layout_height="51dp"
+                        android:layout_marginTop="8dp"
+                        android:text="11:00" />
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
+                style="@style/Roomly.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Booking For"
-                android:textColor="@color/text_dark"
-                android:textStyle="bold" />
+                android:layout_marginTop="16dp"
+                android:text="Booking for" />
 
             <RadioGroup
                 android:id="@+id/rgBookingFor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal">
 
                 <RadioButton
                     android:id="@+id/rbSelf"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_radio_option"
+                    android:button="@null"
                     android:checked="true"
-                    android:text="Book for Self" />
+                    android:drawableStart="@drawable/sel_radio_glyph"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:text="Self"
+                    android:textColor="@color/text_body"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <RadioButton
                     android:id="@+id/rbOther"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="Another User" />
+                    android:layout_width="0dp"
+                    android:layout_height="54dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_radio_option"
+                    android:button="@null"
+                    android:drawableStart="@drawable/sel_radio_glyph"
+                    android:drawablePadding="10dp"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="18dp"
+                    android:text="Another user"
+                    android:textColor="@color/text_body"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
             </RadioGroup>
 
-            <!-- Hidden until 'Another User' is chosen (Ex 4 Redesign) -->
+            <!-- Hidden until 'Another user' is chosen -->
             <LinearLayout
                 android:id="@+id/layoutUserId"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="12dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
                 <EditText
                     android:id="@+id/etTargetUser"
+                    style="@style/Roomly.Field"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:background="@android:drawable/edit_text"
-                    android:hint="Enter Employee Name or Staff ID"
-                    android:paddingHorizontal="12dp" />
+                    android:layout_height="51dp"
+                    android:hint="Employee name or staff ID"
+                    android:maxLines="1" />
             </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Booking policy"
+                android:textColor="@color/text_body"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Requests may require approval before confirmation."
+                android:textColor="@color/text_label"
+                android:textSize="11sp" />
 
             <Button
                 android:id="@+id/btnConfirmBooking"
+                style="@style/Widget.Roomly.Button.Primary"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:backgroundTint="@color/primary_blue"
-                android:text="Confirm Booking"
-                android:textAllCaps="false"
-                android:textColor="@android:color/white"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_height="59dp"
+                android:layout_marginTop="28dp"
+                android:text="Confirm Booking" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- 3. EMPLOYEE REQUESTS SECTION -->
+    <!-- 3. EMPLOYEE REQUESTS -->
     <ScrollView
         android:id="@+id/viewRequestsContainer"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="14dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="22dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="16dp"
         android:visibility="gone">
 
         <LinearLayout
-            android:id="@+id/requestsListLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvPendingCount"
+                style="@style/Roomly.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="14dp"
+                android:text="3 pending items" />
+
+            <LinearLayout
+                android:id="@+id/requestsListLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
     </ScrollView>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/divider" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
+        style="@style/Widget.Roomly.BottomNav"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/card_white"
         app:menu="@menu/menu_manager_bottom" />
 </LinearLayout>

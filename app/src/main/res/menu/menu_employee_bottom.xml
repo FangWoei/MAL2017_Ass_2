@@ -2,10 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/nav_emp_find_room"
-        android:icon="@android:drawable/ic_menu_search"
+        android:icon="@drawable/ic_nav_dot"
         android:title="Find Room" />
     <item
         android:id="@+id/nav_emp_my_bookings"
-        android:icon="@android:drawable/ic_menu_agenda"
+        android:icon="@drawable/ic_nav_dot"
         android:title="My Bookings" />
 </menu>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEW. Figma 04 / BOOKING DETAILS, shown from the manager's room list ("Details") -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:orientation="vertical"
+    android:padding="26dp">
+
+    <TextView
+        style="@style/Roomly.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Room information"
+        android:textColor="#858B94" />
+
+    <TextView
+        android:id="@+id/tvDetailsRoom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Meeting Room 2"
+        android:textColor="#292D33"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvDetailsStatus"
+        style="@style/Roomly.Pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Booked" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="18dp"
+        android:background="@color/divider" />
+
+    <TextView
+        style="@style/Roomly.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Date"
+        android:textColor="#8A9098"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/tvDetailsDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="2026-12-15"
+        android:textColor="@color/text_body"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        style="@style/Roomly.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Time"
+        android:textColor="#8A9098"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/tvDetailsTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="10:00 - 11:00"
+        android:textColor="@color/text_body"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <TextView
+        style="@style/Roomly.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Booked by"
+        android:textColor="#8A9098"
+        android:textSize="10sp" />
+
+    <TextView
+        android:id="@+id/tvDetailsBookedBy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Alyssa Tan"
+        android:textColor="@color/text_body"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <Button
+        android:id="@+id/btnDetailsCancel"
+        style="@style/Widget.Roomly.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="26dp"
+        android:minHeight="54dp"
+        android:text="Cancel Booking" />
+
+    <Button
+        android:id="@+id/btnDetailsClose"
+        style="@style/Widget.Roomly.Button.Link"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Close" />
+</LinearLayout>

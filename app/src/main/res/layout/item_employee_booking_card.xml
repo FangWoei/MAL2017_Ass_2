@@ -1,79 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Figma 08: reservation card (room, status pill, date/time, Cancel Booking) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="#FFFFFF"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp"
-    app:strokeColor="#E2E8F0"
-    app:strokeWidth="1dp">
+    android:layout_marginBottom="14dp"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="20dp">
 
-    <LinearLayout
+    <TextView
+        android:id="@+id/tvEmpBookingRoom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Meeting Room 1"
+        android:textColor="#2D3239"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvEmpBookingStatus"
+        style="@style/Roomly.Pill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Pending" />
+
+    <TextView
+        android:id="@+id/tvEmpBookingDateTime"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_marginTop="16dp"
+        android:text="2026-12-15 • 10:00 - 11:00"
+        android:textColor="#6F7680"
+        android:textSize="12sp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+    <TextView
+        android:id="@+id/tvEmpBookingNotes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Notes: Team sync"
+        android:textColor="@color/text_faint"
+        android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/tvEmpBookingRoom"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Meeting Room 1"
-                android:textColor="#1E293B"
-                android:textSize="17sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvEmpBookingStatus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="#FEF3C7"
-                android:paddingLeft="10dp"
-                android:paddingTop="4dp"
-                android:paddingRight="10dp"
-                android:paddingBottom="4dp"
-                android:text="Pending"
-                android:textColor="#B45309"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvEmpBookingDateTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="2026-12-15 • 10:00 - 11:00"
-            android:textColor="#475569"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/tvEmpBookingNotes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Notes: Team sync"
-            android:textColor="#64748B"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnEmpCancelBooking"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:layout_marginTop="10dp"
-            android:backgroundTint="#DC2626"
-            android:text="Cancel Booking"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF" />
-    </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+    <Button
+        android:id="@+id/btnEmpCancelBooking"
+        style="@style/Widget.Roomly.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:minHeight="48dp"
+        android:text="Cancel Booking" />
+</LinearLayout>

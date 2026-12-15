@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NEW. Figma 07 / REQUEST BOOKING, shown from the employee's "Request" button -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            style="@style/Roomly.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Request Booking" />
+
+        <TextView
+            style="@style/Roomly.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Your selection"
+            android:textColor="#858B94" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_soft"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <TextView
+                android:id="@+id/tvReqRoom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Meeting Room 3"
+                android:textColor="#292E34"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <TextView
+                style="@style/Roomly.Pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Available" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="18dp"
+                android:background="@color/border" />
+
+            <TextView
+                android:id="@+id/tvReqDate"
+                style="@style/Roomly.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="2026-12-15"
+                android:textColor="#858B94"
+                android:textSize="10sp" />
+
+            <TextView
+                android:id="@+id/tvReqTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="10:00 - 11:00"
+                android:textColor="@color/text_body"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Roomly.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="Notes / purpose · optional"
+            android:textColor="#858B94" />
+
+        <EditText
+            android:id="@+id/etRequestNotes"
+            style="@style/Roomly.Field"
+            android:layout_width="match_parent"
+            android:layout_height="130dp"
+            android:layout_marginTop="12dp"
+            android:gravity="top|start"
+            android:hint="Add a short reason for your request…"
+            android:inputType="textMultiLine|textCapSentences"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp"
+            android:textColorHint="@color/text_ghost"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Your request will be sent to a manager for review."
+            android:textColor="#858B94"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnRequestSubmit"
+            style="@style/Widget.Roomly.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="22dp"
+            android:text="Submit Request" />
+
+        <Button
+            android:id="@+id/btnRequestCancel"
+            style="@style/Widget.Roomly.Button.Link"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Cancel" />
+    </LinearLayout>
+</ScrollView>

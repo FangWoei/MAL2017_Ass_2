@@ -1,93 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 01 / LOGIN -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
+    android:background="@color/surface"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="28dp">
+        android:paddingHorizontal="26dp"
+        android:paddingTop="48dp"
+        android:paddingBottom="28dp">
 
         <TextView
-            android:layout_width="72dp"
-            android:layout_height="72dp"
-            android:background="@color/primary_blue"
-            android:gravity="center"
-            android:text="R"
-            android:textColor="@android:color/white"
-            android:textSize="32sp"
-            android:textStyle="bold" />
-
-        <TextView
+            style="@style/Roomly.Title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="ROOMLY"
-            android:textColor="@color/text_dark"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:text="Welcome back" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:layout_marginBottom="36dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="140dp"
+                android:layout_height="86dp"
+                android:background="@drawable/bg_logo_tile"
+                android:gravity="center"
+                android:text="R"
+                android:textColor="#30343A"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="ROOMLY"
+                android:textColor="#292D33"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:letterSpacing="0.03"
+                android:text="SPACE, MADE SIMPLE"
+                android:textColor="#9298A1"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <TextView
+            style="@style/Roomly.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="32dp"
-            android:text="Shared Office Space Portal"
-            android:textColor="@color/text_muted"
-            android:textSize="14sp" />
+            android:text="Email address" />
 
         <EditText
             android:id="@+id/etEmail"
+            style="@style/Roomly.Field"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:background="@android:drawable/edit_text"
-            android:hint="Email"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:hint="name@company.com"
+            android:importantForAutofill="yes"
             android:inputType="textEmailAddress"
-            android:paddingHorizontal="14dp"
-            />
+            android:maxLines="1" />
+
+        <TextView
+            style="@style/Roomly.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Password" />
 
         <EditText
             android:id="@+id/etPassword"
+            style="@style/Roomly.Field"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:background="@android:drawable/edit_text"
-            android:hint="Password"
+            android:layout_height="51dp"
+            android:layout_marginTop="8dp"
+            android:hint="••••••••"
+            android:importantForAutofill="yes"
             android:inputType="textPassword"
-            android:paddingHorizontal="14dp"
-            />
-
-        <Button
-            android:id="@+id/btnSignIn"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="@color/primary_blue"
-            android:text="Sign In"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:maxLines="1" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Role-Based Access: Manager and Employee"
-            android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            android:layout_gravity="end"
+            android:layout_marginTop="12dp"
+            android:text="Forgot password?"
+            android:textColor="#777E87"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSignIn"
+            style="@style/Widget.Roomly.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="59dp"
+            android:layout_marginTop="28dp"
+            android:text="Sign In" />
 
         <Button
             android:id="@+id/btnOpenRegister"
+            style="@style/Widget.Roomly.Button.Link"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:backgroundTint="#E2E8F0"
-            android:text="Create New Account (Register)"
-            android:textAllCaps="false"
-            android:textColor="#1E293B" />
+            android:layout_marginTop="8dp"
+            android:text="Create new account" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="Secure access · Roomly"
+            android:textColor="@color/text_ghost"
+            android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>

@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat;
 import com.foo.mal2017_ass_2.database.DatabaseHelper;
 import com.foo.mal2017_ass_2.model.Booking;
 import com.foo.mal2017_ass_2.model.Room;
+import com.foo.mal2017_ass_2.utils.RoomlyDialogs;
 import com.foo.mal2017_ass_2.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -67,7 +68,10 @@ public class ManagerMainActivity extends AppCompatActivity {
         viewBooking = findViewById(R.id.viewBookingContainer);
         viewRequests = findViewById(R.id.viewRequestsContainer);
 
-        tvHeaderTitle.setOnClickListener(v ->
+        Button btnProfile = findViewById(R.id.btnProfile);
+        String profileName = sessionManager.getUserName();
+        btnProfile.setText(profileName.isEmpty() ? "P" : profileName.substring(0, 1).toUpperCase());
+        btnProfile.setOnClickListener(v ->
                 com.foo.mal2017_ass_2.utils.ProfileDialogHelper.showProfileDialog(this, sessionManager));
 
         findViewById(R.id.btnLogout).setOnClickListener(v -> {
@@ -88,7 +92,7 @@ public class ManagerMainActivity extends AppCompatActivity {
             viewRequests.setVisibility(id == R.id.nav_requests ? View.VISIBLE : View.GONE);
 
             if (id == R.id.nav_rooms) {
-                tvHeaderTitle.setText("All Rooms (7 Spaces)");
+                tvHeaderTitle.setText("All Rooms");
                 renderRooms();
             } else if (id == R.id.nav_new_booking) {
                 tvHeaderTitle.setText("Book a Room");
@@ -123,9 +127,12 @@ public class ManagerMainActivity extends AppCompatActivity {
     }
 
     private void updateFilterColors(Button active, Button b1, Button b2) {
-        active.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.primary_blue));
-        b1.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.text_muted));
-        b2.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.text_muted));
+        active.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.primary_dark_btn));
+        active.setTextColor(ContextCompat.getColor(this, R.color.surface));
+        for (Button inactive : new Button[]{b1, b2}) {
+            inactive.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.surface_soft));
+            inactive.setTextColor(ContextCompat.getColor(this, R.color.text_chip_inactive));
+        }
     }
 
     // READ: Load all 7 rooms from SQLite
@@ -133,6 +140,7 @@ public class ManagerMainActivity extends AppCompatActivity {
         roomList = db.getAllRooms();
         gridRooms.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(this);
+        int shown = 0;
 
         for (int i = 0; i < roomList.size(); i++) {
             Room room = roomList.get(i);
@@ -147,6 +155,9 @@ public class ManagerMainActivity extends AppCompatActivity {
             params.width = 0;
             card.setLayoutParams(params);
 
+            shown++;
+            ((TextView) card.findViewById(R.id.tvRoomInitial)).setText(
+                    room.getType().isEmpty() ? "R" : room.getType().substring(0, 1).toUpperCase());
             ((TextView) card.findViewById(R.id.tvRoomName)).setText(room.getName());
             ((TextView) card.findViewById(R.id.tvRoomMeta)).setText(
                     room.getType() + " Room • Capacity: " + room.getCapacity());
@@ -157,17 +168,11 @@ public class ManagerMainActivity extends AppCompatActivity {
 
             if (isBooked) {
                 badge.setText("Booked");
-                badge.setBackgroundColor(ContextCompat.getColor(this, R.color.booked_bg));
-                badge.setTextColor(ContextCompat.getColor(this, R.color.booked_text));
                 btnAction.setText("Details");
-                btnAction.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.text_muted));
                 btnAction.setOnClickListener(v -> showBookingDetailsDialog(room));
             } else {
                 badge.setText("Vacant");
-                badge.setBackgroundColor(ContextCompat.getColor(this, R.color.vacant_bg));
-                badge.setTextColor(ContextCompat.getColor(this, R.color.vacant_text));
                 btnAction.setText("Book");
-                btnAction.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.primary_blue));
                 final int roomIndex = i;
                 btnAction.setOnClickListener(v -> {
                     spinnerRoom.setSelection(roomIndex);
@@ -176,40 +181,41 @@ public class ManagerMainActivity extends AppCompatActivity {
             }
             gridRooms.addView(card);
         }
+        ((TextView) findViewById(R.id.tvRoomsCount)).setText(shown + (shown == 1 ? " room" : " rooms"));
     }
 
     private void showBookingDetailsDialog(Room room) {
         Booking activeBooking = db.getApprovedBookingForRoom(room.getName());
-        String details = (activeBooking != null)
-                ? "Booked by: " + activeBooking.getUserName() +
-                "\nDate: " + activeBooking.getDate() +
-                "\nTime: " + activeBooking.getStartTime() + " - " + activeBooking.getEndTime()
-                : "Status: Booked (Current session)";
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_booking_details, null, false);
+        ((TextView) view.findViewById(R.id.tvDetailsRoom)).setText(room.getName());
+        ((TextView) view.findViewById(R.id.tvDetailsStatus)).setText("Booked");
+        ((TextView) view.findViewById(R.id.tvDetailsDate)).setText(
+                activeBooking != null ? activeBooking.getDate() : "-");
+        ((TextView) view.findViewById(R.id.tvDetailsTime)).setText(
+                activeBooking != null
+                        ? activeBooking.getStartTime() + " - " + activeBooking.getEndTime() : "-");
+        ((TextView) view.findViewById(R.id.tvDetailsBookedBy)).setText(
+                activeBooking != null ? activeBooking.getUserName() : "Current session");
 
-        new AlertDialog.Builder(this)
-                .setTitle(room.getName() + " - Booking Details")
-                .setMessage(details)
-                .setNegativeButton("Close", null)
-                .setPositiveButton("Cancel Booking", (d, w) -> confirmCancelDialog(room, activeBooking))
-                .show();
+        AlertDialog dialog = RoomlyDialogs.showSheet(this, view);
+        view.findViewById(R.id.btnDetailsClose).setOnClickListener(v -> dialog.dismiss());
+        view.findViewById(R.id.btnDetailsCancel).setOnClickListener(v -> {
+            dialog.dismiss();
+            confirmCancelDialog(room, activeBooking);
+        });
     }
 
     // DELETE: Cancel booking in SQLite and reset room to Vacant
     private void confirmCancelDialog(Room room, Booking booking) {
-        new AlertDialog.Builder(this)
-                .setTitle("Cancel this booking?")
-                .setMessage("This will release " + room.getName() + " back to Vacant status.")
-                .setNegativeButton("No", null)
-                .setPositiveButton("Yes, Cancel", (d, w) -> {
-                    if (booking != null) {
-                        db.deleteBooking(booking.getId(), room.getName());
-                    } else {
-                        db.updateRoomStatus(room.getName(), "Vacant");
-                    }
-                    renderRooms();
-                    Toast.makeText(this, room.getName() + " booking cancelled", Toast.LENGTH_SHORT).show();
-                })
-                .show();
+        RoomlyDialogs.confirm(this, "Cancel this booking?", "This action cannot be undone.", () -> {
+            if (booking != null) {
+                db.deleteBooking(booking.getId(), room.getName());
+            } else {
+                db.updateRoomStatus(room.getName(), "Vacant");
+            }
+            renderRooms();
+            Toast.makeText(this, room.getName() + " booking cancelled", Toast.LENGTH_SHORT).show();
+        });
     }
 
     // CREATE: Book a room with SQLite overlap validation
@@ -228,21 +234,21 @@ public class ManagerMainActivity extends AppCompatActivity {
         LinearLayout layoutUserId = findViewById(R.id.layoutUserId);
         EditText etTargetUser = findViewById(R.id.etTargetUser);
 
-        btnDate.setText("Date: " + selectedDate);
+        btnDate.setText(selectedDate);
 
         btnDate.setOnClickListener(v -> new DatePickerDialog(this, (view, y, m, d) -> {
             selectedDate = String.format(Locale.getDefault(), "%04d-%02d-%02d", y, m + 1, d);
-            btnDate.setText("Date: " + selectedDate);
+            btnDate.setText(selectedDate);
         }, 2026, 11, 15).show());
 
         btnStart.setOnClickListener(v -> new TimePickerDialog(this, (view, h, min) -> {
             startTime = String.format(Locale.getDefault(), "%02d:%02d", h, min);
-            btnStart.setText("Start: " + startTime);
+            btnStart.setText(startTime);
         }, 10, 0, true).show());
 
         btnEnd.setOnClickListener(v -> new TimePickerDialog(this, (view, h, min) -> {
             endTime = String.format(Locale.getDefault(), "%02d:%02d", h, min);
-            btnEnd.setText("End: " + endTime);
+            btnEnd.setText(endTime);
         }, 11, 0, true).show());
 
         rgFor.setOnCheckedChangeListener((group, checkedId) ->
@@ -293,9 +299,12 @@ public class ManagerMainActivity extends AppCompatActivity {
         list.removeAllViews();
 
         List<Booking> pending = db.getPendingRequests();
+        ((TextView) findViewById(R.id.tvPendingCount)).setText(
+                pending.size() + (pending.size() == 1 ? " pending item" : " pending items"));
         if (pending.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("No pending employee requests.");
+            empty.setTextColor(ContextCompat.getColor(this, R.color.text_label));
             empty.setPadding(16, 24, 16, 24);
             list.addView(empty);
             return;
@@ -304,7 +313,8 @@ public class ManagerMainActivity extends AppCompatActivity {
         for (Booking req : pending) {
             View card = LayoutInflater.from(this).inflate(R.layout.item_request_card, list, false);
             ((TextView) card.findViewById(R.id.tvRequestType)).setText(req.getRequestType() + " REQUEST");
-            ((TextView) card.findViewById(R.id.tvRequestEmployee)).setText(req.getUserName() + " • " + req.getRoomName());
+            ((TextView) card.findViewById(R.id.tvRequestEmployee)).setText(req.getUserName());
+            ((TextView) card.findViewById(R.id.tvRequestRoom)).setText(req.getRoomName());
             ((TextView) card.findViewById(R.id.tvRequestTime)).setText(
                     req.getDate() + " • " + req.getStartTime() + " - " + req.getEndTime());
 

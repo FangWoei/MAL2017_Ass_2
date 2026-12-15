@@ -1,14 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primary_blue">#1E40AF</color>
-    <color name="primary_dark">#1E3A8A</color>
-    <color name="bg_light">#F8FAFC</color>
+    <!-- Figma "MAL2017" design tokens -->
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_soft">#F1F2F4</color>
+    <color name="surface_muted">#F5F6F8</color>
+    <color name="border">#DFE1E5</color>
+    <color name="divider">#E8EAED</color>
+
+    <color name="text_strong">#1E2228</color>
+    <color name="text_body">#343941</color>
+    <color name="text_label">#737983</color>
+    <color name="text_faint">#8A9098</color>
+    <color name="text_ghost">#A0A5AD</color>
+    <color name="text_pill">#4B515A</color>
+    <color name="text_chip_inactive">#656B74</color>
+
+    <color name="primary_dark_btn">#25282D</color>
+    <color name="logout_stroke">#404040</color>
+    <color name="logout_text">#262626</color>
+
+    <color name="nav_active">#25282D</color>
+    <color name="nav_inactive">#C3C7CE</color>
+    <color name="nav_text_active">#343941</color>
+    <color name="nav_text_inactive">#9AA0A8</color>
+
+    <color name="dialog_scrim">#59000000</color>
+
+    <!-- Legacy names kept so existing Java/XML keeps compiling; values now follow the Figma palette -->
+    <color name="primary_blue">#25282D</color>
+    <color name="primary_dark">#34383F</color>
+    <color name="bg_light">#FFFFFF</color>
     <color name="card_white">#FFFFFF</color>
-    <color name="text_dark">#0F172A</color>
-    <color name="text_muted">#64748B</color>
-    <color name="vacant_bg">#DCFCE7</color>
-    <color name="vacant_text">#166534</color>
-    <color name="booked_bg">#FEE2E2</color>
-    <color name="booked_text">#991B1B</color>
-    <color name="danger_red">#DC2626</color>
+    <color name="text_dark">#1E2228</color>
+    <color name="text_muted">#737983</color>
+    <color name="vacant_bg">#EEF0F3</color>
+    <color name="vacant_text">#4B515A</color>
+    <color name="booked_bg">#EEF0F3</color>
+    <color name="booked_text">#4B515A</color>
+    <color name="danger_red">#B3261E</color>
 </resources>

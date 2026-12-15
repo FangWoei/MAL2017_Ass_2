@@ -3,7 +3,6 @@ package com.foo.mal2017_ass_2;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
-import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,6 +20,7 @@ import androidx.core.content.ContextCompat;
 import com.foo.mal2017_ass_2.database.DatabaseHelper;
 import com.foo.mal2017_ass_2.model.Booking;
 import com.foo.mal2017_ass_2.model.Room;
+import com.foo.mal2017_ass_2.utils.RoomlyDialogs;
 import com.foo.mal2017_ass_2.utils.SessionManager;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
@@ -102,17 +102,17 @@ public class EmployeeMainActivity extends AppCompatActivity {
 
         btnDate.setOnClickListener(v -> new DatePickerDialog(this, (view, y, m, d) -> {
             selectedDate = String.format(Locale.getDefault(), "%04d-%02d-%02d", y, m + 1, d);
-            btnDate.setText("Date: " + selectedDate);
+            btnDate.setText(selectedDate);
         }, 2026, 11, 15).show());
 
         btnStart.setOnClickListener(v -> new TimePickerDialog(this, (view, h, min) -> {
             startTime = String.format(Locale.getDefault(), "%02d:%02d", h, min);
-            btnStart.setText("Start: " + startTime);
+            btnStart.setText(startTime);
         }, 10, 0, true).show());
 
         btnEnd.setOnClickListener(v -> new TimePickerDialog(this, (view, h, min) -> {
             endTime = String.format(Locale.getDefault(), "%02d:%02d", h, min);
-            btnEnd.setText("End: " + endTime);
+            btnEnd.setText(endTime);
         }, 11, 0, true).show());
 
         btnApply.setOnClickListener(v -> {
@@ -128,11 +128,12 @@ public class EmployeeMainActivity extends AppCompatActivity {
     private void loadAvailableRooms() {
         availableRoomsList.removeAllViews();
         List<Room> available = db.getAvailableRooms(selectedDate, startTime, endTime);
-        tvAvailableCount.setText("Available Rooms (" + available.size() + " spaces open)");
+        tvAvailableCount.setText("Available for your time");
 
         if (available.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("No rooms available for this date and time slot.");
+            empty.setTextColor(ContextCompat.getColor(this, R.color.text_label));
             empty.setPadding(8, 24, 8, 24);
             availableRoomsList.addView(empty);
             return;
@@ -140,19 +141,14 @@ public class EmployeeMainActivity extends AppCompatActivity {
 
         LayoutInflater inflater = LayoutInflater.from(this);
         for (Room room : available) {
-            View card = inflater.inflate(R.layout.item_room_card, availableRoomsList, false);
+            View card = inflater.inflate(R.layout.item_available_room_card, availableRoomsList, false);
             ((TextView) card.findViewById(R.id.tvRoomName)).setText(room.getName());
             ((TextView) card.findViewById(R.id.tvRoomMeta)).setText(
-                    room.getType() + " Room • Capacity: " + room.getCapacity());
+                    "Capacity · " + room.getCapacity() + " people");
 
-            TextView badge = card.findViewById(R.id.tvStatusBadge);
-            badge.setText("Available");
-            badge.setBackgroundColor(ContextCompat.getColor(this, R.color.vacant_bg));
-            badge.setTextColor(ContextCompat.getColor(this, R.color.vacant_text));
+            ((TextView) card.findViewById(R.id.tvStatusBadge)).setText("Available");
 
             Button btnRequest = card.findViewById(R.id.btnRoomAction);
-            btnRequest.setText("Request");
-            btnRequest.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.primary_blue));
             btnRequest.setOnClickListener(v -> showRequestBookingDialog(room));
 
             availableRoomsList.addView(card);
@@ -161,40 +157,38 @@ public class EmployeeMainActivity extends AppCompatActivity {
 
     // CREATE: Submit a Pending booking request for Manager approval
     private void showRequestBookingDialog(Room room) {
-        EditText etNotes = new EditText(this);
-        etNotes.setHint("Optional notes / purpose (e.g., Project meeting)");
-        etNotes.setPadding(40, 24, 40, 24);
+        View view = LayoutInflater.from(this).inflate(R.layout.dialog_request_booking, null, false);
+        ((TextView) view.findViewById(R.id.tvReqRoom)).setText(room.getName());
+        ((TextView) view.findViewById(R.id.tvReqDate)).setText(selectedDate);
+        ((TextView) view.findViewById(R.id.tvReqTime)).setText(startTime + " - " + endTime);
+        EditText etNotes = view.findViewById(R.id.etRequestNotes);
 
-        new AlertDialog.Builder(this)
-                .setTitle("Request " + room.getName())
-                .setMessage("Date: " + selectedDate + "\nTime: " + startTime + " - " + endTime +
-                        "\n\nYour request will be sent to a Manager for approval.")
-                .setView(etNotes)
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Submit Request", (d, w) -> {
-                    String notes = etNotes.getText().toString().trim();
-                    if (notes.isEmpty()) notes = "Standard room booking";
+        AlertDialog dialog = RoomlyDialogs.showSheet(this, view);
+        view.findViewById(R.id.btnRequestCancel).setOnClickListener(v -> dialog.dismiss());
+        view.findViewById(R.id.btnRequestSubmit).setOnClickListener(v -> {
+            String notes = etNotes.getText().toString().trim();
+            if (notes.isEmpty()) notes = "Standard room booking";
 
-                    long id = db.addBooking(
-                            room.getName(),
-                            sessionManager.getUserEmail(),
-                            sessionManager.getUserName(),
-                            selectedDate,
-                            startTime,
-                            endTime,
-                            "BOOKING",
-                            "Pending",
-                            notes
-                    );
+            long id = db.addBooking(
+                    room.getName(),
+                    sessionManager.getUserEmail(),
+                    sessionManager.getUserName(),
+                    selectedDate,
+                    startTime,
+                    endTime,
+                    "BOOKING",
+                    "Pending",
+                    notes
+            );
+            dialog.dismiss();
 
-                    if (id == -1) {
-                        Toast.makeText(this, "Slot just became unavailable. Please pick another time.", Toast.LENGTH_LONG).show();
-                    } else {
-                        Toast.makeText(this, "Booking request submitted (Status: Pending)", Toast.LENGTH_SHORT).show();
-                        bottomNav.setSelectedItemId(R.id.nav_emp_my_bookings);
-                    }
-                })
-                .show();
+            if (id == -1) {
+                Toast.makeText(this, "Slot just became unavailable. Please pick another time.", Toast.LENGTH_LONG).show();
+            } else {
+                Toast.makeText(this, "Booking request submitted (Status: Pending)", Toast.LENGTH_SHORT).show();
+                bottomNav.setSelectedItemId(R.id.nav_emp_my_bookings);
+            }
+        });
     }
 
     // READ: Display Employee's personal bookings with status badges
@@ -205,6 +199,7 @@ public class EmployeeMainActivity extends AppCompatActivity {
         if (bookings.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("You have no bookings yet. Go to Find Room to request a space.");
+            empty.setTextColor(ContextCompat.getColor(this, R.color.text_label));
             empty.setPadding(8, 24, 8, 24);
             myBookingsList.addView(empty);
             return;
@@ -223,20 +218,9 @@ public class EmployeeMainActivity extends AppCompatActivity {
             String status = b.getStatus();
             tvStatus.setText(status);
 
-            if ("Approved".equalsIgnoreCase(status)) {
-                tvStatus.setBackgroundColor(ContextCompat.getColor(this, R.color.vacant_bg));
-                tvStatus.setTextColor(ContextCompat.getColor(this, R.color.vacant_text));
-                btnCancel.setVisibility(View.VISIBLE);
-            } else if ("Rejected".equalsIgnoreCase(status) || "Cancelled".equalsIgnoreCase(status)) {
-                tvStatus.setBackgroundColor(ContextCompat.getColor(this, R.color.booked_bg));
-                tvStatus.setTextColor(ContextCompat.getColor(this, R.color.booked_text));
-                btnCancel.setVisibility(View.GONE);
-            } else {
-                // Pending
-                tvStatus.setBackgroundColor(Color.parseColor("#FEF3C7"));
-                tvStatus.setTextColor(Color.parseColor("#B45309"));
-                btnCancel.setVisibility(View.VISIBLE);
-            }
+            // Same grey pill for every status (Figma). Rejected / cancelled bookings can't be cancelled again.
+            boolean closed = "Rejected".equalsIgnoreCase(status) || "Cancelled".equalsIgnoreCase(status);
+            btnCancel.setVisibility(closed ? View.GONE : View.VISIBLE);
 
             btnCancel.setOnClickListener(v -> confirmCancelEmployeeBooking(b));
             myBookingsList.addView(card);
@@ -245,16 +229,10 @@ public class EmployeeMainActivity extends AppCompatActivity {
 
     // UPDATE / CANCEL: Employee cancels their own booking
     private void confirmCancelEmployeeBooking(Booking booking) {
-        new AlertDialog.Builder(this)
-                .setTitle("Confirm cancellation?")
-                .setMessage("Cancel your reservation for " + booking.getRoomName() +
-                        " on " + booking.getDate() + "?")
-                .setNegativeButton("No", null)
-                .setPositiveButton("Yes, Cancel", (d, w) -> {
-                    db.updateBookingStatus(booking.getId(), booking.getRoomName(), "Cancelled");
-                    Toast.makeText(this, "Booking cancelled", Toast.LENGTH_SHORT).show();
-                    loadMyBookings();
-                })
-                .show();
+        RoomlyDialogs.confirm(this, "Confirm cancellation?", "Your reservation will be cancelled.", () -> {
+            db.updateBookingStatus(booking.getId(), booking.getRoomName(), "Cancelled");
+            Toast.makeText(this, "Booking cancelled", Toast.LENGTH_SHORT).show();
+            loadMyBookings();
+        });
     }
 }

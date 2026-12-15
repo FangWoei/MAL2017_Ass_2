@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:orientation="vertical"
+    android:padding="26dp">
+
+    <TextView
+        style="@style/Roomly.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="My Profile" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_card_soft"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/Roomly.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Role"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvProfileRole"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Employee"
+            android:textColor="@color/text_body"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Roomly.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Email"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/tvProfileEmail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="name@company.com"
+            android:textColor="@color/text_body"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        style="@style/Roomly.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Full name" />
+
+    <EditText
+        android:id="@+id/etProfileName"
+        style="@style/Roomly.Field"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:layout_marginTop="8dp"
+        android:hint="Full name"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLines="1" />
+
+    <TextView
+        style="@style/Roomly.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="Contact number" />
+
+    <EditText
+        android:id="@+id/etProfileContact"
+        style="@style/Roomly.Field"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:layout_marginTop="8dp"
+        android:hint="Contact number"
+        android:inputType="phone"
+        android:maxLines="1" />
+
+    <Button
+        android:id="@+id/btnProfileUpdate"
+        style="@style/Widget.Roomly.Button.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="24dp"
+        android:minHeight="54dp"
+        android:text="Update Profile" />
+
+    <Button
+        android:id="@+id/btnProfileDelete"
+        style="@style/Widget.Roomly.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="10dp"
+        android:minHeight="54dp"
+        android:text="Delete Account"
+        android:textColor="@color/danger_red" />
+
+    <Button
+        android:id="@+id/btnProfileClose"
+        style="@style/Widget.Roomly.Button.Link"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Close" />
+</LinearLayout>

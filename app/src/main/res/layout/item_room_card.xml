@@ -1,23 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- Manager room row: letter tile, name + status pill, text action (Book / Details).
+     The outer FrameLayout provides the gap between rows, because the Java code
+     replaces this view's layout params when adding it to the GridLayout. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
-    app:cardBackgroundColor="@color/card_white"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="2dp">
+    android:paddingBottom="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:padding="14dp">
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="14dp">
+
+        <TextView
+            android:id="@+id/tvRoomInitial"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_tile"
+            android:gravity="center"
+            android:text="M"
+            android:textColor="#666D76"
+            android:textSize="13sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -26,41 +39,34 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Meeting Room 1"
-                android:textColor="@color/text_dark"
-                android:textSize="16sp"
+                android:textColor="#30343A"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
+            <!-- Not in the Figma list row; kept (hidden) because the Java code fills it -->
             <TextView
                 android:id="@+id/tvRoomMeta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
                 android:text="Meeting Room • Capacity: 8"
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+                android:textColor="@color/text_faint"
+                android:textSize="11sp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tvStatusBadge"
+                style="@style/Roomly.Pill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:background="@color/vacant_bg"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="3dp"
-                android:text="Vacant"
-                android:textColor="@color/vacant_text"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="Vacant" />
         </LinearLayout>
 
         <Button
             android:id="@+id/btnRoomAction"
+            style="@style/Widget.Roomly.Button.Link"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:backgroundTint="@color/primary_blue"
-            android:text="Book"
-            android:textAllCaps="false"
-            android:textColor="@android:color/white"
-            android:textSize="13sp" />
+            android:layout_height="wrap_content"
+            android:text="Book" />
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</FrameLayout>
